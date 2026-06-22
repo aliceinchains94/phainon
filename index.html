@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday</title>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Quicksand:wght@400;700&display=swap');
+
+:root{
+    --navy:#0f1628;
+    --blue:#6d96ff;
+    --light:#eef5ff;
+    --gold:#d7b86e;
+    --white:#ffffff;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    overflow-x:hidden;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:20px;
+
+    background:
+    radial-gradient(circle at top,#253761 0%,#111827 40%,#0b1020 100%);
+
+    font-family:'Quicksand',sans-serif;
+}
+
+/* stars */
+
+.star{
+    position:fixed;
+    color:white;
+    opacity:.6;
+    animation:float 6s linear infinite;
+    pointer-events:none;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(20px);
+        opacity:0;
+    }
+    50%{
+        opacity:.8;
+    }
+    to{
+        transform:translateY(-100vh);
+        opacity:0;
+    }
+}
+
+.frame{
+
+    width:min(900px,95vw);
+
+    background:
+    linear-gradient(
+        rgba(255,255,255,.04),
+        rgba(255,255,255,.02)
+    );
+
+    backdrop-filter:blur(10px);
+
+    border:2px solid var(--gold);
+
+    border-radius:25px;
+
+    padding:35px 25px;
+
+    position:relative;
+
+    box-shadow:
+    0 0 0 4px rgba(215,184,110,.3),
+    0 0 40px rgba(109,150,255,.15);
+}
+
+.frame::before,
+.frame::after{
+    content:"✦";
+    position:absolute;
+    color:var(--gold);
+    font-size:28px;
+}
+
+.frame::before{
+    top:15px;
+    left:20px;
+}
+
+.frame::after{
+    bottom:15px;
+    right:20px;
+}
+
+h1{
+    text-align:center;
+
+    color:white;
+
+    font-size:clamp(2rem,5vw,4rem);
+
+    font-family:'Cormorant Garamond',serif;
+
+    letter-spacing:2px;
+}
+
+.subtitle{
+    text-align:center;
+
+    color:var(--gold);
+
+    margin-top:10px;
+
+    margin-bottom:30px;
+}
+
+.content{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:20px;
+}
+
+.speech{
+    max-width:500px;
+
+    width:100%;
+
+    background:rgba(255,255,255,.08);
+
+    border:1px solid var(--gold);
+
+    border-radius:18px;
+
+    padding:16px;
+
+    text-align:center;
+
+    color:white;
+
+    position:relative;
+
+    min-height:70px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.speech::after{
+    content:"";
+
+    position:absolute;
+
+    bottom:-10px;
+    left:50%;
+
+    transform:translateX(-50%);
+
+    border-left:10px solid transparent;
+    border-right:10px solid transparent;
+    border-top:10px solid var(--gold);
+}
+
+.character{
+
+    width:min(320px,80vw);
+
+    cursor:pointer;
+
+    transition:.25s ease;
+
+    filter:
+    drop-shadow(0 0 20px rgba(109,150,255,.4));
+}
+
+.character:hover{
+    transform:scale(1.03);
+}
+
+.character:active{
+    transform:scale(.95);
+}
+
+.letter{
+
+    margin-top:25px;
+
+    color:#e9eefc;
+
+    line-height:1.8;
+
+    text-align:center;
+
+    max-width:650px;
+
+    margin-inline:auto;
+
+    font-size:1rem;
+}
+
+.signature{
+    margin-top:20px;
+
+    color:var(--gold);
+
+    text-align:center;
+
+    font-style:italic;
+}
+
+.divider{
+
+    text-align:center;
+
+    color:var(--gold);
+
+    margin:25px 0;
+
+    letter-spacing:8px;
+}
+
+@media (max-width:700px){
+
+    .frame{
+        padding:25px 15px;
+    }
+
+    .letter{
+        font-size:.95rem;
+    }
+
+    .character{
+        width:75vw;
+    }
+}
+
+</style>
+</head>
+<body>
+
+<div class="frame">
+
+    <h1>Happy Birthday, lee!! ✦</h1>
+
+    <div class="subtitle">
+        for the one who deserves every star in the sky
+    </div>
+
+    <div class="content">
+
+        <div class="speech" id="speech">
+            tap phainon!
+        </div>
+
+        <img
+        src="https://i.pinimg.com/736x/bf/79/c7/bf79c721b53c388b65232f371bf91437.jpg"
+        class="character"
+        id="character">
+
+    </div>
+
+    <div class="divider">
+        ✦ ✦ ✦
+    </div>
+
+    <div class="letter">
+
+        thank you for every laugh, every memory,
+        every late-night conversation, and every
+        moment that made life seem easier, you deserve all the love in the world,
+        i hope this special day reminds you how truly special you are to everyone around you!!
+
+        <br><br>
+
+    </div>
+
+    <div class="signature">
+        from cher ur cool son lol
+    </div>
+
+</div>
+
+<script>
+
+const messages = [
+
+"Happy Birthday.",
+"The stars are celebrating too.",
+"Perfect timing! I was just heading out to find you. How about we spar a bit?",
+
+];
+
+const speech = document.getElementById("speech");
+
+document
+.getElementById("character")
+.addEventListener("click",()=>{
+
+speech.textContent =
+messages[Math.floor(
+Math.random()*messages.length
+)];
+
+});
+
+for(let i=0;i<40;i++){
+
+let star=document.createElement("div");
+
+star.className="star";
+
+star.innerHTML="✦";
+
+star.style.left=Math.random()*100+"vw";
+
+star.style.top=Math.random()*100+"vh";
+
+star.style.animationDuration=
+(4+Math.random()*8)+"s";
+
+star.style.fontSize=
+(10+Math.random()*15)+"px";
+
+document.body.appendChild(star);
+
+}
+
+</script>
+
+</body>
+</html>
